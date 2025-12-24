@@ -1,0 +1,74 @@
+import os
+def create_file():
+    fname = input("Enter file name to create: ")
+    with open(fname, "w") as f:
+        print("File created successfully")
+def write_file():
+    fname = input("Enter file name to write: ")
+    data = input("Enter content to write: ")
+    with open(fname, "w") as f:
+        f.write(data)
+    print("Data written successfully")
+def replace_file():
+    fname = input("Enter file name: ")
+    old = input("Enter word to replace: ")
+    new = input("Enter new word: ")
+    with open(fname, "r") as f:
+        content = f.read()
+    content = content.replace(old, new)
+    with open(fname, "w") as f:
+        f.write(content)
+    print("Content replaced successfully")
+def append_file():
+    fname = input("Enter file name to append: ")
+    data = input("Enter content to append: ")
+    with open(fname, "a") as f:
+        f.write("\n" + data)
+    print("Data appended successfully")
+def read_file():
+    fname = input("Enter file name to read: ")
+    with open(fname, "r") as f:
+        print("\n--- File Content ---")
+        print(f.read())
+def rename_file():
+    old_name = input("Enter old file name: ")
+    new_name = input("Enter new file name: ")
+    os.rename(old_name, new_name)
+    print("File renamed successfully")
+def delete_file():
+    fname = input("Enter file name to delete: ")
+    os.remove(fname)
+    print("File deleted successfully")
+# Menu Driven Program
+while True:
+    print("\n--- File Handling Application ---")
+    print("1. Create File")
+    print("2. Write File")
+    print("3. Replace Content")
+    print("4. Append File")
+    print("5. Read File")
+    print("6. Rename File")
+    print("7. Delete File")
+    print("8. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        create_file()
+    elif choice == 2:
+        write_file()
+    elif choice == 3:
+        replace_file()
+    elif choice == 4:
+        append_file()
+    elif choice == 5:
+        read_file()
+    elif choice == 6:
+        rename_file()
+    elif choice == 7:
+        delete_file()
+    elif choice == 8:
+        print("Exiting application...")
+        break
+    else:
+        print("Invalid choice")
